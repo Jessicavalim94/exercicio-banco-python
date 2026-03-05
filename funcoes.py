@@ -44,3 +44,29 @@ def depositar(conta):
 
 def verificar_saldo(conta):
     print(f"saldo atual R$:{conta["saldo"]}")
+
+def sacar(conta):   
+
+    valor = input("Digite o valor do saque:")
+
+    if not valor.isdigit():
+        print("Valor Inválido! Digite apenas números inteiros")
+        return
+    
+    valor_int = int(valor)
+    if valor_int <= 0 or valor_int > conta ["saldo"]:
+        print("Digite um valor válido!")
+        return
+    
+    conta["saldo"] -= valor_int
+    conta["historico"].append(f"Saque R${valor_int}")
+    print(f"Saque  de R${valor_int} realizado com sucesso")
+
+def mostra_extrato(conta):
+    if len(conta ["historico"]):
+        print("Nenhuma movimentação registrada!")
+    else:
+        for registro in conta["historico"]:
+
+            print(registro)
+        
